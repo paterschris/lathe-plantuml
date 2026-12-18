@@ -1,0 +1,19 @@
+[package]
+name = "plantuml_preview"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/plantuml_preview.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Image nodes are new in 0.2.0-alpha.6 (paterschris/lathe#63). Until that's
+# on crates.io, this uses the Lathe checkout next to this repository; then
+# drop the `path`.
+lathe_extension_api = { version = "=0.2.0-alpha.6", path = "../lathe/crates/lathe_extension_api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zed_extension_api = "0.7.0"

@@ -1,0 +1,17 @@
+name = "PlantUML"
+grammar = "plantuml"
+path_suffixes = ["puml", "plantuml", "pu", "iuml", "wsd"]
+line_comments = ["' "]
+block_comment = { start = "/' ", prefix = "", end = " '/", tab_size = 0 }
+autoclose_before = ";:.,=}])>"
+# No auto-closing `'`: it starts a comment, and apostrophes are common in
+# labels.
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = false },
+    { start = "(", end = ")", close = true, newline = false },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+]
+# Indent after a line that opens a block, and outdent its `end`, `else` or `}`.
+increase_indent_pattern = "^\\s*(alt|else|opt|loop|par|break|critical|group|box|if|elseif|while|repeat|fork|split|switch|case|partition)\\b.*$|\\{\\s*$|^\\s*(legend|title|header|footer)(\\s+(left|right|top|bottom|center))*\\s*$|^\\s*[rh]?note\\b[^:\"]*$"
+decrease_indent_pattern = "^\\s*(\\}|end\\b|else\\b|elseif\\b|endif\\b|endwhile\\b|endswitch\\b|case\\b|fork again|split again|repeat while|endnote|endrnote|endhnote|endlegend|endtitle|endheader|endfooter)"

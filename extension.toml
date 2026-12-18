@@ -1,0 +1,31 @@
+id = "plantuml-preview"
+name = "PlantUML"
+version = "0.1.0"
+schema_version = 1
+authors = ["Chris Paterson <chris.r.paterson@gmail.com>"]
+description = "PlantUML syntax highlighting, outline and live diagram previews (.puml, .plantuml, .pu, .iuml, .wsd), drawn by your local plantuml."
+repository = "https://github.com/paterschris/lathe-plantuml"
+# Lathe-only keys go above the first [table].
+requires = ["lathe"]
+lathe_capabilities = ["ui:views", "buffer:read"]
+
+# Renders with the plantuml command (Homebrew, apt, etc.), or with
+# `java -jar` when the user points the `jar` setting at a plantuml.jar.
+[[capabilities]]
+kind = "process:exec"
+command = "plantuml"
+args = ["**"]
+
+[[capabilities]]
+kind = "process:exec"
+command = "java"
+args = ["**"]
+
+# Points at a local checkout of github.com/paterschris/tree-sitter-plantuml
+# while that repository is private: Lathe fetches grammars without
+# credentials. Once it's public, use
+# repository = "https://github.com/paterschris/tree-sitter-plantuml".
+# Bump the commit after regenerating the parser.
+[grammars.plantuml]
+repository = "file:///Users/ChrisP/Documents/EDOC/tree-sitter-plantuml"
+commit = "2bd1ad0e3882e8ffa941786f0da0300dec25eafe"
