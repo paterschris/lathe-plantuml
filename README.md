@@ -2,7 +2,7 @@
 
 Syntax highlighting, an outline of what each diagram declares, and live previews of PlantUML diagrams in a tab beside the editor. Open a `.puml`, `.plantuml`, `.pu`, `.iuml` or `.wsd` file and click the preview button in the editor toolbar, or run **PlantUML: PlantUML Preview** from the command palette. The preview redraws when you stop typing, unsaved edits included.
 
-Needs Lathe 1.30 beta or newer (it uses the image node from `lathe_extension_api` 0.2.0-alpha.6).
+Needs a Lathe build newer than 1.30.0, with image views ([paterschris/lathe#63](https://github.com/paterschris/lathe/pull/63)); it uses the image node from `lathe_extension_api` 0.2.0-alpha.6.
 
 ## Syntax
 
