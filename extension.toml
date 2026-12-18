@@ -21,11 +21,8 @@ kind = "process:exec"
 command = "java"
 args = ["**"]
 
-# Points at a local checkout of github.com/paterschris/tree-sitter-plantuml
-# while that repository is private: Lathe fetches grammars without
-# credentials. Once it's public, use
-# repository = "https://github.com/paterschris/tree-sitter-plantuml".
-# Bump the commit after regenerating the parser.
+# Bump the commit after regenerating the parser, and copy its queries into
+# languages/plantuml.
 [grammars.plantuml]
-repository = "file:///Users/ChrisP/Documents/EDOC/tree-sitter-plantuml"
+repository = "https://github.com/paterschris/tree-sitter-plantuml"
 commit = "2bd1ad0e3882e8ffa941786f0da0300dec25eafe"
